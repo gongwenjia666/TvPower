@@ -2,7 +2,7 @@
 <!-- 弹窗布局：圆角面板 + 顶部标题，三个按钮在面板里上下居中。
      尺寸固定，窗口由主题按 wrap_content 收在内容大小，不会撑满屏幕 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="320dp"
+    android:layout_width="match_parent"
     android:layout_height="340dp"
     android:background="@drawable/dialog_panel"
     android:paddingLeft="22dp"

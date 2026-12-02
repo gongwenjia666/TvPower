@@ -5,8 +5,8 @@ import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.util.DisplayMetrics
+import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -37,7 +37,11 @@ class MainActivity : AppCompatActivity() {
         val maxPx = 420f * dm.density
         val ratioPx = if (landscape) dm.widthPixels * 0.42f else dm.widthPixels * 0.82f
         val dialogWidth = minOf(ratioPx, maxPx).toInt()
-        window.setLayout(dialogWidth, ViewGroup.LayoutParams.WRAP_CONTENT)
+        val dialogHeight = (340f * dm.density).toInt()
+        // 宽高都按内容给定，再显式居中：只给宽度、高度交给 WRAP_CONTENT 时，
+        // 窗口和布局尺寸对不上，面板会被挤到窗口左上角，看起来就是偏左上
+        window.setGravity(Gravity.CENTER)
+        window.setLayout(dialogWidth, dialogHeight)
 
         btnReboot = findViewById(R.id.btnReboot)
         btnShutdown = findViewById(R.id.btnShutdown)
