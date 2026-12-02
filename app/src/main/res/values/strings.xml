@@ -2,6 +2,9 @@
 <resources>
     <string name="app_name">电源</string>
 
+    <string name="dialog_title">电源菜单</string>
+    <string name="dialog_hint">遥控器上下选择，确认键执行；返回或点空白处关闭</string>
+
     <string name="btn_reboot">重启</string>
     <string name="btn_shutdown">关机</string>
     <string name="btn_sleep">休眠</string>

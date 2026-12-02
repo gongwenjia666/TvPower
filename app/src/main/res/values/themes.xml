@@ -1,34 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- 全屏透明窗口：不铺底、不压暗，只有布局里的按钮可见，视觉上等同于悬浮小窗 -->
+    <!-- 应用基础主题（Application 级默认值，界面实际用下面的弹窗主题） -->
     <style name="Theme.TvPower" parent="Theme.AppCompat.Light.NoActionBar">
-
-        <!-- 关键：必须是"透明全屏窗口"，而不是 windowIsFloating 的浮动窗口。
-             浮动窗口会被系统当作对话框处理，部分机型在首帧之后铺一层不透明底色 -->
-        <item name="android:windowIsFloating">false</item>
-        <item name="android:windowIsTranslucent">true</item>
-
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:colorBackground">@android:color/transparent</item>
-
         <item name="android:windowNoTitle">true</item>
-
-        <!-- 不压暗身后内容 -->
+        <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">false</item>
-
-        <!-- 允许透出桌面壁纸：桌面窗口一旦被系统移出合成，至少还有壁纸，不会直接变纯黑 -->
-        <item name="android:windowShowWallpaper">true</item>
-
-        <!-- 关掉启动预览窗，避免冷启动先闪一下白（白闪就是系统默认启动窗口的底色） -->
         <item name="android:windowDisablePreview">true</item>
-
-        <!-- 关掉窗口/Activity 切换动画：透明窗口在退出动画期间会继续叠在桌面上，
-             表现为"按钮晚一会儿才消失"。全部置空后退出即时生效 -->
         <item name="android:windowAnimationStyle">@null</item>
-        <item name="android:windowActivityTransitions">false</item>
-        <item name="android:windowContentTransitions">false</item>
+    </style>
 
-        <!-- Android 12+ 启动画面同样透明，避免冷启动闪底色 -->
+    <!--
+        对话框弹窗：和「音量放大」那个 App 同一套做法。
+        windowIsFloating=true 让系统按 Dialog 处理——窗口只有内容那么大、居中、背后压暗，
+        点空白处直接关闭（配合 Activity 里的 setFinishOnTouchOutside）。
+        之前那版是全屏透明窗口，靠布局把按钮摆到中间，退出时会跟着窗口动画残留一帧；
+        改成真弹窗后窗口本身就这么大，退出即时生效。
+    -->
+    <style name="Theme.TvPower.Dialog" parent="Theme.AppCompat.Dialog">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+
+        <!-- 背后压暗，弹窗才立得住 -->
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.55</item>
+
+        <!-- 点弹窗外的空白处关闭 -->
+        <item name="android:windowCloseOnTouchOutside">true</item>
+
+        <!-- 宽度交给内容决定，别让系统按默认 65% 拉满 -->
+        <item name="android:windowMinWidthMajor">0%</item>
+        <item name="android:windowMinWidthMinor">0%</item>
+
+        <!-- 只用淡入淡出，短、不拖影 -->
+        <item name="android:windowAnimationStyle">@style/Anim.TvPower.Dialog</item>
+
+        <item name="android:windowDisablePreview">true</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="31">@android:color/transparent</item>
+    </style>
+
+    <style name="Anim.TvPower.Dialog" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:windowExitAnimation">@android:anim/fade_out</item>
     </style>
 </resources>

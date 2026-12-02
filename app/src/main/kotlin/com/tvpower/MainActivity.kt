@@ -4,7 +4,9 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
+import android.util.DisplayMetrics
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -22,7 +24,20 @@ class MainActivity : AppCompatActivity() {
         // 代码层双保险：主题若被某些 ROM 覆盖成不透明，这里再强制把窗口背景清成透明
         window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
 
+        // 和「音量放大」一样：点弹窗外面的空白处直接关闭
+        setFinishOnTouchOutside(true)
+
         setContentView(R.layout.activity_main)
+
+        // 弹窗宽度：横屏（电视）按屏宽 42%，上限 420dp；窄屏按 82%。
+        // 电脑上之所以要夹一个上限，是因为 4K 电视的 displayMetrics 很宽，
+        // 系统默认会让 Dialog 占屏 65%，按钮会被拉成一条长条
+        val dm: DisplayMetrics = resources.displayMetrics
+        val landscape = dm.widthPixels > dm.heightPixels
+        val maxPx = 420f * dm.density
+        val ratioPx = if (landscape) dm.widthPixels * 0.42f else dm.widthPixels * 0.82f
+        val dialogWidth = minOf(ratioPx, maxPx).toInt()
+        window.setLayout(dialogWidth, ViewGroup.LayoutParams.WRAP_CONTENT)
 
         btnReboot = findViewById(R.id.btnReboot)
         btnShutdown = findViewById(R.id.btnShutdown)
@@ -58,8 +73,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        // 一离开界面立即抹掉按钮层：透明窗口在系统退出动画期间仍会叠在桌面上，
-        // 这段空窗期就是"按钮比桌面晚消失"的原因，先把内容隐藏掉就不用等动画结束
+        // 一离开界面立即抹掉内容：即便某些 ROM 的退出动画拖尾，也不会留下按钮残影
         window.decorView.visibility = View.GONE
     }
 
