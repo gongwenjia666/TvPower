@@ -11,7 +11,7 @@
 
     <!--
         对话框弹窗：和「音量放大」那个 App 同一套做法。
-        windowIsFloating=true 让系统按 Dialog 处理——窗口只有内容那么大、居中、背后压暗，
+        windowIsFloating=true 让系统按 Dialog 处理——窗口只有内容那么大、居中，不压暗，
         点空白处直接关闭（配合 Activity 里的 setFinishOnTouchOutside）。
         之前那版是全屏透明窗口，靠布局把按钮摆到中间，退出时会跟着窗口动画残留一帧；
         改成真弹窗后窗口本身就这么大，退出即时生效。
@@ -24,9 +24,9 @@
         <item name="windowNoTitle">true</item>
         <item name="android:windowContentOverlay">@null</item>
 
-        <!-- 背后压暗，弹窗才立得住 -->
-        <item name="android:backgroundDimEnabled">true</item>
-        <item name="android:backgroundDimAmount">0.55</item>
+        <!-- 不压暗：弹窗之外完全让出背后的应用画面，只有面板自己盖住一小块 -->
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:backgroundDimAmount">0.0</item>
 
         <!-- 点弹窗外的空白处关闭 -->
         <item name="android:windowCloseOnTouchOutside">true</item>
