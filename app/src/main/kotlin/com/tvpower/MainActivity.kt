@@ -29,19 +29,15 @@ class MainActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_main)
 
-        // 弹窗宽度：横屏（电视）按屏宽 42%，上限 420dp；窄屏按 82%。
-        // 电脑上之所以要夹一个上限，是因为 4K 电视的 displayMetrics 很宽，
-        // 系统默认会让 Dialog 占屏 65%，按钮会被拉成一条长条
+        // 面板尺寸按黄金比例：高 : 宽 = 1.618，先定高度再推宽度，
+        // 这样面板是竖长的卡片，不会因为屏幕上屏宽很大而被拉成宽条
         val dm: DisplayMetrics = resources.displayMetrics
-        val landscape = dm.widthPixels > dm.heightPixels
-        val maxPx = 420f * dm.density
-        val ratioPx = if (landscape) dm.widthPixels * 0.42f else dm.widthPixels * 0.82f
-        val dialogWidth = minOf(ratioPx, maxPx).toInt()
-        val dialogHeight = (340f * dm.density).toInt()
+        val panelHeight = (330f * dm.density).toInt()
+        val panelWidth = (panelHeight / 1.618f).toInt()
         // 宽高都按内容给定，再显式居中：只给宽度、高度交给 WRAP_CONTENT 时，
         // 窗口和布局尺寸对不上，面板会被挤到窗口左上角，看起来就是偏左上
         window.setGravity(Gravity.CENTER)
-        window.setLayout(dialogWidth, dialogHeight)
+        window.setLayout(panelWidth, panelHeight)
 
         btnReboot = findViewById(R.id.btnReboot)
         btnShutdown = findViewById(R.id.btnShutdown)

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 弹窗布局：圆角面板 + 顶部标题，三个按钮在面板里上下居中。
-     尺寸固定，窗口由主题按 wrap_content 收在内容大小，不会撑满屏幕 -->
+     面板尺寸由代码按黄金比例算（宽 : 高 = 1 : 1.618），这里只负责跟随窗口 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="340dp"
+    android:layout_height="match_parent"
     android:background="@drawable/dialog_panel"
-    android:paddingLeft="22dp"
-    android:paddingRight="22dp"
-    android:paddingTop="18dp"
-    android:paddingBottom="18dp">
+    android:paddingLeft="14dp"
+    android:paddingRight="14dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="16dp">
 
     <!-- 标题：顶部居中，只做一个标题，不再带说明文字 -->
     <TextView
@@ -17,7 +17,7 @@
         android:layout_gravity="top|center_horizontal"
         android:text="@string/dialog_title"
         android:textColor="#FFFFFF"
-        android:textSize="20sp"
+        android:textSize="18sp"
         android:textStyle="bold" />
 
     <!-- 三个按钮作为一组，整体在面板里垂直居中 -->
@@ -31,11 +31,11 @@
         <Button
             android:id="@+id/btnShutdown"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="54dp"
             android:text="@string/btn_shutdown"
             android:background="@drawable/btn_tv_bg"
             android:textColor="@color/btn_tv_text"
-            android:textSize="22sp"
+            android:textSize="20sp"
             android:focusable="true"
             android:focusableInTouchMode="true"
             android:nextFocusDown="@id/btnSleep">
@@ -47,12 +47,12 @@
         <Button
             android:id="@+id/btnSleep"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:layout_marginTop="10dp"
+            android:layout_height="54dp"
+            android:layout_marginTop="8dp"
             android:text="@string/btn_sleep"
             android:background="@drawable/btn_tv_bg"
             android:textColor="@color/btn_tv_text"
-            android:textSize="22sp"
+            android:textSize="20sp"
             android:focusable="true"
             android:focusableInTouchMode="true"
             android:nextFocusUp="@id/btnShutdown"
@@ -62,12 +62,12 @@
         <Button
             android:id="@+id/btnReboot"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:layout_marginTop="10dp"
+            android:layout_height="54dp"
+            android:layout_marginTop="8dp"
             android:text="@string/btn_reboot"
             android:background="@drawable/btn_tv_bg"
             android:textColor="@color/btn_tv_text"
-            android:textSize="22sp"
+            android:textSize="20sp"
             android:focusable="true"
             android:focusableInTouchMode="true"
             android:nextFocusUp="@id/btnSleep" />
