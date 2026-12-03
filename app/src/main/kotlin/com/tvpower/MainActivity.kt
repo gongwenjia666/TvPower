@@ -29,11 +29,11 @@ class MainActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_main)
 
-        // 面板尺寸按黄金比例：高 : 宽 = 1.618，先定高度再推宽度，
-        // 这样面板是竖长的卡片，不会因为屏幕上屏宽很大而被拉成宽条
+        // 面板尺寸按黄金比例略微放宽：高 : 宽 = 1.48，先定高度再推宽度，
+        // 这样面板仍是竖长卡片，但比标准 1.618 宽一点，按钮不至于太窄
         val dm: DisplayMetrics = resources.displayMetrics
         val panelHeight = (330f * dm.density).toInt()
-        val panelWidth = (panelHeight / 1.618f).toInt()
+        val panelWidth = (panelHeight / 1.48f).toInt()
         // 宽高都按内容给定，再显式居中：只给宽度、高度交给 WRAP_CONTENT 时，
         // 窗口和布局尺寸对不上，面板会被挤到窗口左上角，看起来就是偏左上
         window.setGravity(Gravity.CENTER)
