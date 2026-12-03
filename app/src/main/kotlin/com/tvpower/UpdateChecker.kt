@@ -47,11 +47,15 @@ object UpdateChecker {
         Thread {
             val release = runCatching { fetchLatest() }.getOrNull() ?: return@Thread
             val latest = release.tag.substringBefore('-')
-            if (!isNewer(latest, BuildConfig.VERSION_NAME)) return@Thread
+            if (!isNewer(latest, currentVersion(activity))) return@Thread
             val apkAsset = release.apkName ?: return@Thread
             ui.post { showDialog(activity, latest, release.apkSize, release.apkUrl, apkAsset) }
         }.start()
     }
+
+    private fun currentVersion(activity: Activity): String = runCatching {
+        activity.packageManager.getPackageInfo(activity.packageName, 0).versionName ?: "0"
+    }.getOrDefault("0")
 
     private data class Release(
         val tag: String,
@@ -146,7 +150,7 @@ object UpdateChecker {
         title.text = activity.getString(R.string.update_title, latest)
         detail.text = activity.getString(
             R.string.update_detail,
-            BuildConfig.VERSION_NAME,
+            currentVersion(activity),
             latest,
             if (size > 0) String.format("%.1f MB", size / 1048576.0) else activity.getString(R.string.update_size_unknown)
         )
