@@ -63,6 +63,9 @@ class MainActivity : AppCompatActivity() {
 
         // 兜底：进入界面把焦点给到最上面的“关机”，与布局里的 requestFocus 保持一致
         btnShutdown.requestFocus()
+
+        // 启动即检查更新（写死，不设周期）：有新版才弹提示，没有就什么都不做
+        UpdateChecker.checkOnStart(this)
     }
 
     override fun onResume() {

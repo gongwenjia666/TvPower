@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider 共享路径：只把缓存目录里的升级包暴露给系统安装器 -->
+<paths>
+    <cache-path name="updates" path="." />
+    <files-path name="files" path="." />
+</paths>
