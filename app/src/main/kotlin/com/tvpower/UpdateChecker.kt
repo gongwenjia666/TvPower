@@ -45,6 +45,8 @@ object UpdateChecker {
     /** 启动时调用：后台拉版本信息，有新版才弹窗。 */
     fun checkOnStart(activity: Activity) {
         Thread {
+            // 上一次更新留下的安装包先清掉，避免缓存里越攒越多
+            purgeOldDownloads(activity)
             val release = runCatching { fetchLatest() }.getOrNull() ?: return@Thread
             val latest = release.tag.substringBefore('-')
             if (!isNewer(latest, currentVersion(activity))) return@Thread
@@ -56,6 +58,15 @@ object UpdateChecker {
     private fun currentVersion(activity: Activity): String = runCatching {
         activity.packageManager.getPackageInfo(activity.packageName, 0).versionName ?: "0"
     }.getOrDefault("0")
+
+    /** 清掉更新器自己下载过的安装包（只碰 cacheDir 下的 .apk，不动别的缓存）。 */
+    private fun purgeOldDownloads(activity: Activity) {
+        runCatching {
+            activity.cacheDir.listFiles()?.forEach { f ->
+                if (f.isFile && f.name.endsWith(".apk", ignoreCase = true)) f.delete()
+            }
+        }
+    }
 
     private data class Release(
         val tag: String,
@@ -193,6 +204,7 @@ object UpdateChecker {
             }
             ui.post {
                 if (!ok) {
+                    target.delete()   // 下载失败不留半截文件
                     dialog.dismiss()
                     toast(activity, activity.getString(R.string.update_failed))
                     return@post
